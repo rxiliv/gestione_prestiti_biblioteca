@@ -63,7 +63,7 @@
         $genere = $libro["genere"];
         $giorni = $libro["giorni"];
 
-        if (!isset($genere, $riepilogo)) {
+        if (!isset($riepilogo[$genere])) {
             $riepilogo[$genere] = [
                 "giorni_totali"         => 0,
                 "numero_prestiti"       => 0,
@@ -82,7 +82,47 @@
         }
     }
 
-    foreach ($riepilogo as $genere => $voce) {
-        $riepilogo[$genere]["durata_media"] = round($voce["giorni_totali"] / $voce["numero_prestiti"], 2);
+    foreach ($riepilogo as $genere => $dati) {
+        $riepilogo[$genere]["durata_media"] = round($dati["giorni_totali"] / $dati["numero_prestiti"], 2);
     }
 ?>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Gestore Prestiti Biblioteca </title>
+</head>
+<body>
+    <h1> Riepilogo Prestiti Biblioteca </h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th> Genere </th>
+                <th> Numero Prestiti </th>
+                <th> Giorni Totali </th>
+                <th> Durata Media (Giorni) </th>
+                <th> Prestiti in Ritardo </th>
+                <th> Penali (€) </th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <?php foreach($riepilogo as $genere => $dati): ?>
+            <tr>
+                <td> <?= $genere ?> </td>
+                <td> <?= $dati["numero_prestiti"] ?> </td>
+                <td> <?= $dati["giorni_totali"] ?> </td>
+                <td> <?= $dati["durata_media"] ?> </td>
+                <td> <?= $dati["prestiti_in_ritardo"] ?> </td>
+                <td> <?= $dati["penale_totale"] ?> </td>
+            </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+</body>
+</html>
